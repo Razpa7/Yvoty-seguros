@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.gemini/
+.agent/
+brain/
+*.png
+!assets/*.png
+!assets/*.jpg
+!assets/*.svg

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="YVOTY Seguros - Gestión de pólizas y beneficios por responsabilidad.">
+    <title>YVOTY Seguros | Panel de Cliente</title>
+
+    <!-- Scripts & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        yvotyGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#16a34a', // Emerald Green core
+                            600: '#15803d',
+                            700: '#166534',
+                            DEFAULT: '#16a34a',
+                        },
+                        yvotyCharcoal: '#1f2937',
+                        whatsapp: '#25D366',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'heading': ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-shimmer {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .group:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="assets/logo.png" alt="YVOTY Logo" class="h-12 w-auto">
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-10 text-slate-600 font-medium">
+                <a href="#" class="hover:text-yvotyGreen transition-colors">Inicio</a>
+                <a href="#" class="hover:text-yvotyGreen transition-colors">Seguros</a>
+                <a href="#" class="hover:text-yvotyGreen transition-colors">Sucursales</a>
+                <a href="#dashboard"
+                    class="bg-yvotyGreen text-white px-6 py-2.5 rounded-full font-bold flex items-center shadow-lg shadow-yvotyGreen/20 hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-user-circle mr-2 text-lg"></i> Mi Perfil (1,450 Pts)
+                </a>
+            </nav>
+
+            <button class="md:hidden text-slate-800 text-2xl"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[650px] overflow-hidden">
+            <img src="assets/family_driving_hero.png" alt="Familia feliz conduciendo"
+                class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 hero-gradient"></div>
+
+            <div class="container mx-auto px-6 relative h-full flex items-center">
+                <div class="max-w-2xl text-white animate-slide-up">
+                    <h1 class="text-5xl md:text-7xl font-extrabold font-heading leading-tight mb-6">
+                        Protegemos tu mundo, <br>
+                        <span class="text-yvotyGreen">premiamos</span> tu responsabilidad.
+                    </h1>
+                    <p class="text-xl md:text-2xl text-slate-100 mb-10 leading-relaxed font-light">
+                        Suma puntos con cada pago a término y ahorra en tu póliza. Nuestra prioridad eres tú y tu
+                        seguridad en Formosa.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                        <button
+                            class="bg-yvotyGreen hover:bg-yvotyGreen-600 text-white px-10 py-5 rounded-xl text-xl font-bold shadow-2xl shadow-yvotyGreen/40 transition-all transform hover:-translate-y-1">
+                            Cotizar Ahora
+                        </button>
+                        <button
+                            class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-10 py-5 rounded-xl text-xl font-bold transition-all transform hover:-translate-y-1">
+                            Ver Beneficios
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard -->
+        <section id="dashboard" class="py-20 container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12">
+
+                <!-- Left Content: Points & Policies -->
+                <div class="lg:w-2/3 space-y-12">
+                    <h2
+                        class="text-3xl font-heading font-black text-slate-900 border-b-4 border-yvotyGreen inline-block pb-1">
+                        Tu Panel de Cliente</h2>
+
+                    <!-- Points Card -->
+                    <div
+                        class="bg-white rounded-[32px] p-10 shadow-xl border border-slate-100 flex flex-col md:flex-row justify-between items-center relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-yvotyGreen/5 rounded-full -mr-10 -mt-10"></div>
+                        <div class="mb-6 md:mb-0">
+                            <p class="text-slate-400 font-bold uppercase tracking-widest text-sm mb-2">Estado de Cuenta
+                            </p>
+                            <div class="flex items-baseline">
+                                <span class="text-7xl font-black text-slate-900" id="points">0</span>
+                                <span class="text-3xl font-bold text-yvotyGreen ml-4">⭐ Pts</span>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <div class="flex justify-between mb-3 text-sm font-bold">
+                                <span class="text-slate-500 uppercase">Progreso al Próximo Descuento</span>
+                                <span class="text-yvotyGreen">95%</span>
+                            </div>
+                            <div class="h-4 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-yvotyGreen w-[95%] relative">
+                                    <div class="absolute inset-0 btn-shimmer opacity-40"></div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-3 italic font-medium">¡Estás a solo 50 puntos de tu
+                                próximo beneficio!</p>
+                        </div>
+                    </div>
+
+                    <!-- Policies Section -->
+                    <div>
+                        <h3 class="text-2xl font-heading font-bold text-slate-800 mb-8 flex items-center">
+                            <i class="fa-solid fa-folder-open mr-4 text-slate-400"></i> Mis Pólizas
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Policy Card 1 -->
+                            <div
+                                class="bg-white p-8 rounded-3xl border border-slate-100 card-hover flex flex-col justify-between h-48">
+                                <div class="flex justify-between items-start">
+                                    <div
+                                        class="bg-yvotyGreen/10 w-14 h-14 rounded-2xl flex items-center justify-center text-yvotyGreen">
+                                        <i class="fa-solid fa-car-side text-2xl"></i>
+                                    </div>
+                                    <span
+                                        class="bg-green-100 text-green-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-tighter">Activo</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-800">Seguro Automotor</h4>
+                                    <p class="text-slate-400 text-sm font-medium">Póliza: #123456</p>
+                                </div>
+                            </div>
+                            <!-- Policy Card 2 -->
+                            <div
+                                class="bg-white p-8 rounded-3xl border border-slate-100 card-hover flex flex-col justify-between h-48">
+                                <div class="flex justify-between items-start">
+                                    <div
+                                        class="bg-blue-50 w-14 h-14 rounded-2xl flex items-center justify-center text-blue-500">
+                                        <i class="fa-solid fa-house-chimney text-2xl"></i>
+                                    </div>
+                                    <span
+                                        class="bg-green-100 text-green-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-tighter">Activo</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-800">Combinado Familiar</h4>
+                                    <p class="text-slate-400 text-sm font-medium">Póliza: #789012</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Quick Actions -->
+                <div class="lg:w-1/3">
+                    <div class="sticky top-28 space-y-8">
+                        <h3 class="text-2xl font-heading font-black text-slate-900">Acciones Rápidas</h3>
+
+                        <!-- CRUCIAL WHATSAPP PAYMENT CARD -->
+                        <div
+                            class="bg-yvotyGreen rounded-[40px] p-10 text-white shadow-2xl shadow-yvotyGreen/30 relative overflow-hidden group transition-all hover:scale-[1.02]">
+                            <!-- Glass Shimmer -->
+                            <div
+                                class="absolute inset-0 btn-shimmer opacity-20 group-hover:opacity-40 transition-opacity">
+                            </div>
+
+                            <div class="relative z-10 flex flex-col items-center text-center">
+                                <div
+                                    class="bg-white/20 w-24 h-24 rounded-full flex items-center justify-center mb-8 backdrop-blur-md shadow-inner">
+                                    <i class="fa-brands fa-whatsapp text-6xl"></i>
+                                </div>
+                                <h4 class="text-3xl font-black mb-4">Enviar Comprobante de Pago</h4>
+                                <p class="text-white/90 text-sm leading-relaxed mb-8 font-medium">
+                                    ÚNICAMENTE por este medio para atención personalizada. <br><br>
+                                    <span
+                                        class="bg-black/20 px-3 py-1.5 rounded-lg inline-block border border-white/10">
+                                        <i class="fa-regular fa-clock mr-2"></i> Lun-Vie 8-12 / 16-20hs
+                                    </span>
+                                </p>
+                                <a href="https://wa.me/5493704449714?text=Hola%20YVOTY,%20adjunto%20comprobante%20de%20pago."
+                                    target="_blank"
+                                    class="bg-white text-yvotyGreen px-8 py-5 rounded-2xl text-xl font-black w-full shadow-xl hover:bg-slate-50 transition-colors flex items-center justify-center">
+                                    Envía tu foto aquí <i class="fa-solid fa-paper-plane ml-3 text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Secondary Info -->
+                        <div class="bg-slate-900 rounded-[32px] p-8 text-slate-400">
+                            <p class="text-xs uppercase tracking-[0.2em] font-bold mb-4">Acreditación</p>
+                            <p class="text-sm font-medium italic">"Tus puntos se acreditan en menos de 24hs tras la
+                                verificación por WhatsApp."</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-16">
+        <div
+            class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-slate-400 font-medium">
+            <div class="mb-8 md:mb-0 space-y-2">
+                <p class="text-slate-600 font-bold"><i class="fa-solid fa-location-dot text-yvotyGreen mr-2"></i> Av.
+                    González Lelong 423, Formosa</p>
+                <div class="flex items-center space-x-4">
+                    <span class="bg-slate-50 px-3 py-1 rounded text-xs">Lun-Vie: 8:00 - 20:00</span>
+                    <span class="bg-slate-50 px-3 py-1 rounded text-xs">Sáb: 9:00 - 12:30</span>
+                </div>
+            </div>
+            <p class="text-sm">© 2024 YVOTY Seguros. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="fixed bottom-10 right-10 z-[100] group flex items-center">
+        <!-- Tooltip -->
+        <span
+            class="tooltip absolute right-24 bg-slate-900 border border-slate-800 text-white px-6 py-3 rounded-2xl text-sm font-bold shadow-2xl whitespace-nowrap">
+            Ayuda y Pagos <span class="text-yvotyGreen">Online</span>
+        </span>
+
+        <a href="https://wa.me/5493704449714" target="_blank"
+            class="w-20 h-20 bg-whatsapp text-white rounded-full shadow-[0_20px_50px_rgba(37,211,102,0.4)] flex items-center justify-center text-4xl hover:scale-110 active:scale-95 transition-all duration-300 relative animate-float">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="absolute inset-0 rounded-full border-4 border-whatsapp animate-ping opacity-30"></span>
+        </a>
+    </div>
+
+    <!-- Script Points Counter -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pointsEl = document.getElementById('points');
+            const target = 1450;
+            const duration = 2000;
+            const start = performance.now();
+
+            const animate = (time) => {
+                const elapsed = time - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const current = Math.floor(progress * target);
+                pointsEl.textContent = current.toLocaleString();
+
+                if (progress < 1) requestAnimationFrame(animate);
+                else pointsEl.textContent = target.toLocaleString();
+            };
+
+            setTimeout(() => requestAnimationFrame(animate), 500);
+        });
+    </script>
+
+</body>
+
+</html>
